@@ -1,0 +1,95 @@
+# Finance Backend System
+
+## Overview
+
+Backend system to manage financial records with role-based access control.
+
+---
+
+## Features
+
+* Role-based access (ADMIN, ANALYST, VIEWER)
+* Create, view, update and delete financial records
+* Dashboard summary (Income, Expense, Balance)
+* REST APIs using Spring Boot
+* MySQL database integration
+
+---
+
+## Tech Stack
+
+* Java
+* Spring Boot
+* Spring Data JPA
+* MySQL
+
+---
+
+## Roles
+
+* ADMIN → Full access
+* ANALYST → Read access
+* VIEWER → Dashboard only
+
+---
+
+## API Endpoints
+
+Create Record
+POST /api/users/records?role=ADMIN
+
+Get Records
+GET /api/users/records?role=ADMIN
+
+Update Record
+PUT /api/users/records/{id}?role=ADMIN
+
+Delete Record
+DELETE /api/users/records/{id}?role=ADMIN
+
+Dashboard Summary
+GET /api/dashboard/summary?role=ADMIN
+
+---
+
+## MySQL Setup
+
+1. Create database:
+
+   ```
+   CREATE DATABASE finance_db;
+   ```
+2. Update application.properties:
+
+   ```
+   spring.datasource.url=jdbc:mysql://localhost:3306/finance_db
+   spring.datasource.username=root
+   spring.datasource.password=your_password
+   ```
+3. Run project → tables auto created
+
+---
+
+## Example Response
+
+```json
+{
+  "totalIncome": 2000,
+  "totalExpense": 500,
+  "netBalance": 1500
+}
+```
+
+---
+
+## Assumptions
+
+* Role is passed as query parameter
+* Authentication is not implemented
+
+---
+
+## Future Improvements
+
+* Add JWT Authentication
+* Add pagination
